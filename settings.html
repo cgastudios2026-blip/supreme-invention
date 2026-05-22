@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - GameVerse</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class='bx bxs-game'></i>
+                GameVerse
+            </div>
+            <ul class="navbar-nav">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="service.html">Services</a></li>
+            </ul>
+            <div class="user-menu">
+                <button class="user-menu-toggle" id="userMenuToggle">
+                    <i class='bx bxs-user-circle'></i>
+                </button>
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="settings.html" style="color: var(--primary-color);"><i class='bx bxs-cog'></i> Settings</a>
+                    <a href="#" id="logoutBtn"><i class='bx bxs-log-out'></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Settings Container -->
+    <div class="settings-container">
+        <div class="settings-header">
+            <h1>Settings</h1>
+            <p style="color: var(--text-muted);">Customize your GameVerse experience</p>
+        </div>
+
+        <div id="settingsMessage"></div>
+
+        <div class="settings-grid">
+            <!-- Sidebar -->
+            <div class="settings-sidebar">
+                <ul class="settings-nav">
+                    <li><a href="#" class="settings-nav-link active" data-section="appearance"><i class='bx bxs-palette'></i> Appearance</a></li>
+                    <li><a href="#" class="settings-nav-link" data-section="audio"><i class='bx bxs-volume-full'></i> Audio</a></li>
+                    <li><a href="#" class="settings-nav-link" data-section="notifications"><i class='bx bxs-bell'></i> Notifications</a></li>
+                    <li><a href="#" class="settings-nav-link" data-section="profile"><i class='bx bxs-user'></i> Profile</a></li>
+                    <li><a href="#" class="settings-nav-link" data-section="security"><i class='bx bxs-shield'></i> Security</a></li>
+                </ul>
+            </div>
+
+            <!-- Settings Content -->
+            <div class="settings-content">
+                <!-- Appearance Section -->
+                <div class="settings-section" id="appearance-section">
+                    <h3><i class='bx bxs-palette'></i> Appearance</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h4>Theme</h4>
+                            <p>Choose your preferred theme</p>
+                        </div>
+                        <div class="setting-control">
+                            <select class="form-select" id="themeSelect" style="width: 150px;">
+                                <option value="dark">Dark</option>
+                                <option value="light">Light</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h4>Transparency</h4>
+                            <p>Adjust background transparency (0-100)</p>
+                        </div>
+                        <div class="setting-control">
+                            <input type="range" min="0" max="100" value="100" class="slider" id="transparencySlider">
+                            <span id="transparencyValue">100%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio Section -->
+                <div class="settings-section" id="audio-section" style="display: none;">
+                    <h3><i class='bx bxs-volume-full'></i> Audio</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h4>Sound Effects</h4>
+                            <p>Enable/disable game sound effects</p>
+                        </div>
+                        <div class="setting-control">
+                            <div class="toggle-switch active" id="soundToggle"></div>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h4>Background Music</h4>
+                            <p>Enable/disable background music</p>
+                        </div>
+                        <div class="setting-control">
+                            <div class="toggle-switch active" id="musicToggle"></div>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h4>Volume</h4>
+                            <p>Adjust overall volume level</p>
+                        </div>
+                        <div class="setting-control">
+                            <input type="range" min="0" max="100" value="80" class="slider" id="volumeSlider">
+                            <span id="volumeValue">80%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="settings-section" id="notifications-section" style="display: none;">
+                    <h3><i class='bx bxs-bell'></i> Notifications</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h4>Push Notifications</h4>
+                            <p>Receive push notifications for achievements</p>
+                        </div>
+                        <div class="setting-control">
+                            <div class="toggle-switch active" id="notificationsToggle"></div>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h4>Email Notifications</h4>
+                            <p>Receive email notifications</p>
+                        </div>
+                        <div class="setting-control">
+                            <div class="toggle-switch" id="emailNotificationsToggle"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Section -->
+                <div class="settings-section" id="profile-section" style="display: none;">
+                    <h3><i class='bx bxs-user'></i> Profile</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-input" id="profileUsername" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="profileEmail" readonly>
+                    </div>
+
+                    <div class="setting-item" style="border-bottom: none;">
+                        <div class="setting-label">
+                            <h4>Member Since</h4>
+                            <p id="memberSince">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div class="settings-section" id="security-section" style="display: none;">
+                    <h3><i class='bx bxs-shield'></i> Security</h3>
+                    
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h4>Change Password</h4>
+                            <p>Update your account password</p>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Change Password</button>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <h4>Two-Factor Authentication</h4>
+                            <p>Add extra security to your account</p>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Enable 2FA</button>
+                    </div>
+
+                    <div class="setting-item" style="border-bottom: none;">
+                        <div class="setting-label">
+                            <h4>Delete Account</h4>
+                            <p style="color: var(--danger-color);">Permanently delete your account and data</p>
+                        </div>
+                        <button class="btn btn-danger btn-sm">Delete Account</button>
+                    </div>
+                </div>
+
+                <!-- Save Button -->
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <button class="btn btn-primary" id="saveSettingsBtn" onclick="saveSettings()">
+                        <i class='bx bxs-save'></i> Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 GameVerse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

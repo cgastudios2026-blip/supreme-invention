@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GameVerse</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class='bx bxs-game'></i>
+                GameVerse
+            </div>
+            <ul class="navbar-nav">
+                <li><a href="dashboard.html" style="color: var(--primary-color);">Dashboard</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="service.html">Services</a></li>
+            </ul>
+            <div class="user-menu">
+                <button class="user-menu-toggle" id="userMenuToggle">
+                    <i class='bx bxs-user-circle'></i>
+                </button>
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="settings.html"><i class='bx bxs-cog'></i> Settings</a>
+                    <a href="#" id="logoutBtn"><i class='bx bxs-log-out'></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+        <div class="dashboard-header">
+            <div class="dashboard-title">
+                <i class='bx bxs-game'></i>
+                <div>
+                    <h1>Game Hub</h1>
+                    <p style="color: var(--text-muted);">Welcome back! Choose a game to play</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Grid -->
+        <div class="games-grid" id="gamesGrid">
+            <!-- Games will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Game Modal -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalGameTitle"></h2>
+                <button class="modal-close" onclick="closeGameModal()">&times;</button>
+            </div>
+            <div id="modalGameContent"></div>
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-primary" style="width: 100%;" onclick="launchGame()" id="launchGameBtn">
+                    <i class='bx bxs-play'></i> Play Game
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 GameVerse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/games.js"></script>
+</body>
+</html>
